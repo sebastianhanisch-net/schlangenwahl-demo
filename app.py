@@ -469,7 +469,7 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
             st.metric("Gemeinsame Schlange (Erlang C, M/M/c)", f"{ev.de(X.erlang_c_wq(settings.c, lam, mm.mean_s))} s")
             st.caption("Bei exponentieller Bedienzeit ist die gemeinsame Schlange exakt Erlang C; die Live-Rechnung im Reiter 1 muss im Rahmen ihrer Standardfehler darauf liegen (Test).")
         else:
-            st.caption("Für die Warenkorb-Bedienzeit gibt es keine geschlossene Formel der gemeinsamen Schlange (M/G/c); sie wird simuliert (Kiefer-Wolfowitz). "
+            st.caption("Für die Warenkorb-Bedienzeit gibt es keine geschlossene Formel der gemeinsamen Schlange (M/G/c); sie wird simuliert (jeder Kunde geht zu der Kasse, die zuerst frei wird). "
                        "Die Näherung von Lee und Longton wird hier bewusst nicht benutzt.")
     with tab_tests:
         st.markdown(
@@ -514,7 +514,7 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown(RAND_MARKDOWN)
     st.markdown("**Gemeinsame Schlange und Restarbeit.** Kommt ein Kunde zur Zeit t, hat Schlange j die Restarbeit R_j(t). Wahl der kleinsten Restarbeit und Wartezeit")
     st.markdown(r"$$W(t)=\min_j R_j(t)$$")
-    st.markdown("sind pfadweise dieselbe Zuweisung wie in einer gemeinsamen FCFS-Schlange (Kiefer-Wolfowitz: der Kunde bekommt die früh frei werdende Kasse); beide Systeme sind arbeitserhaltend.")
+    st.markdown("sind pfadweise dieselbe Zuweisung wie in einer gemeinsamen FCFS-Schlange (in beiden bekommt der Kunde die Kasse, die zuerst frei wird); beide Systeme sind arbeitserhaltend.")
     st.markdown("**Exakte Referenzen (exponentielle Bedienzeit).** Gemeinsame Schlange M/M/c (Erlang C) mit a = ρ·c:")
     st.markdown(r"$$C(c,a)=\frac{\frac{a^c}{c!}\cdot\frac{c}{c-a}}{\sum_{k=0}^{c-1}\frac{a^k}{k!}+\frac{a^c}{c!}\cdot\frac{c}{c-a}},\qquad W_q=\frac{C(c,a)\,E[S]}{c-a}$$")
     st.markdown("Zufallszuteilung: je Kasse eine M/G/1-Schlange mit Last ρ (Pollaczek-Chintschin, gilt für jede Bedienzeitverteilung):")

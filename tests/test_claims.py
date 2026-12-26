@@ -625,8 +625,8 @@ def test_begriffe_und_symbole_der_demo_stehen_in_der_readme():
     assert ST.RUNS == 10 and C.BURN_FRACTION == 0.10                           # „zehn gepaarte Läufe“ und „10 %“ stehen im Text der Begriffe
 
 
-def test_quellen_mit_titel_fundstelle_und_lesestufe_stehen_gleich_in_readme_und_app():
-    # Fundstellen und Zahlen stammen aus den Quellenberichten des Zuschnitts (Stand 2026-12-07), nicht aus dem Code; hier steht, was README und App wörtlich enthalten müssen.
+def test_quellen_stehen_gleich_in_readme_und_app_und_nennen_nur_gelesenes():
+    # Titel, Fundstellen und Zahlen stammen aus den gelesenen Quellen, nicht aus dem Code; hier steht, was README und App wörtlich enthalten müssen.
     from slw_texts import ASSUMPTIONS_MARKDOWN as T
     in_readme(T[T.index("**Quellen**"):])
     quellen = T[T.index("**Quellen**"):]
@@ -635,24 +635,17 @@ def test_quellen_mit_titel_fundstelle_und_lesestufe_stehen_gleich_in_readme_und_
         "„Replication Report for ‚Humans Are Not Machines‘“, 5 Seiten",                    # Replikation: Titel und Umfang
         "Antwort der Originalautoren vom 11.06.2022 (3 Seiten)",
         "p = 0,027 bei 113 Teilnehmenden", "(246 und 252 Teilnehmende in der Analyse) p = 0,444 und p = 0,430",
-        "Management Science 64(7):3055–3075, doi 10.1287/mnsc.2017.2781",                # Wang, Zhou
-        "Operations Research 35(6):906–909, doi 10.1287/opre.35.6.906",                  # Rothkopf, Rech
-        "Operations Research 34(1):55–62, doi 10.1287/opre.34.1.55",                     # Whitt
-        "Journal of Applied Probability 15:406–413",                                     # Weber 1978, nur Suchtreffer
-        "ISBN 978-1-4020-7203-1, doi 10.1007/978-1-4615-0359-0", "S. 117 bis 119",       # Hassin, Haviv
-        "Econometrica 37(1):15–24",                                                      # Naor
-        "arXiv 2402.11061 (Fassung v5)",                                                 # Disney nur über den Überblick
-        "Journal of Applied Business Research 33(4):765–772, doi 10.19030/jabr.v33i4.9998",   # Kwak
+        "Online-Experiment (Amazon Mechanical Turk)", "zusätzlich eine Laborfassung",
+        "ISBN 978-1-4020-7203-1, doi 10.1007/978-1-4615-0359-0", "S. 117 bis 122",       # Hassin, Haviv
+        "cs.cmu.edu/~harchol/Papers/hpdc00.pdf", "für jede Auftragsfolge gleichwertig",   # Schroeder, Harchol-Balter
+        "Abschnitt 5.1", "Abschnitt 11.3", "Gleichung (7.14)",                             # Adan, Resing
     )
     for s in erwartet:
         assert s in quellen, s
-    # Lesestufe ehrlich: Volltext nur für Replikationsbericht und Antwort; Disney nur Sekundärquelle; Lehrbuchwissen ohne Fundstelle bleibt so benannt
-    assert quellen.count("Lesestufe") >= 9 and "Lesestufe: nur Sekundärquelle" in quellen
-    assert quellen.count("im Volltext") == 1 and "Lesestufe: Bericht und Antwort im Volltext" in quellen
-    assert "Disney (1970):** Titel und Fundstelle nicht geprüft" in quellen
-    assert "Erlang C, Pollaczek-Chintschin, Kiefer-Wolfowitz:** Fundstelle nicht geprüft" in quellen
-    # der alte Halbsatz ohne Beleg ist weg
-    assert "mit zwei Replikationen, die den Befund nicht bestätigten" not in README
-    assert "nur als Kurzfassung" not in README and "nur über einen Überblick" not in README
+    # kein Werk, von dem nur Abstract, Katalogeintrag oder Sekundärquelle bekannt war, und keine Notiz „nicht geprüft“
+    app_text = (Path(__file__).resolve().parent.parent / "app.py").read_text(encoding="utf-8")
+    for s in ("Wang und Zhou", "Rothkopf", "Whitt", "Naor", "Disney", "Kwak", "Kiefer", "nicht geprüft", "nur Abstract", "Lehrbuchwissen"):
+        assert s not in T and s not in app_text and s not in README, s
+    assert "Laboraufgabe" not in README and "Laboraufgabe" not in T
     # „kein signifikanter Unterschied“ heißt hier p über 0,05; das Original liegt darunter
     assert 0.027 < 0.05 < 0.430 < 0.444
